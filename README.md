@@ -1,16 +1,16 @@
-# Nexo — Mensagens | v0.3
+# Nexo — Mensagens | v0.4
 
 Aplicativo web responsivo em HTML/CSS/JavaScript, com integração Supabase Auth, PostgreSQL, Realtime e Storage. Não inclui dados fictícios, servidor próprio ou chaves privadas. Nome provisório.
 
 ## Instalação
 1. O projeto `ksausfixknztgmupqopz` (nexo-chat, São Paulo) já recebeu a migração. **Não execute `schema.sql` novamente nesse projeto.** O arquivo serve como referência para novas instalações independentes.
 2. `config.js` já contém a URL e a chave publishable real desse projeto. Nunca use `service_role` ou secret key no navegador.
-3. Habilite Phone no Supabase Auth, configure um provedor de SMS (por exemplo Twilio Verify), confirme que o envio por SMS está habilitado e teste com um número autorizado. O cadastro e login usam signInWithOtp e verifyOtp; o provedor pode cobrar por SMS. Antes de desligar Email, planeje a vinculação dos números às contas existentes para preservar seus IDs e conversas. Ative proteção antiabuso e configure limites de Auth; CAPTCHA exige integração adicional no front-end.
+3. Habilite Email no Supabase Auth. Para testes fechados sem confirmação, desative Confirm email no painel; para produção, recomenda-se confirmação de e-mail e proteção contra abuso. O cadastro usa signUp e o login signInWithPassword. Contas existentes não são excluídas. Desative Phone se não for usado, após planejar a migração de eventuais contas telefônicas.
 4. Na pasta do projeto execute `python -m http.server 8000` e abra `http://localhost:8000`. Não abra por file://. A biblioteca Supabase JS está fixada na versão 2.49.4 via CDN; para produção, use npm com dependências fixadas e lockfile, audite e hospede o bundle.
 5. Para publicar, hospede os arquivos estáticos em HTTPS (por exemplo, GitHub Pages). O SQL é para o servidor; não é necessário publicar `schema.sql` nem README.
 
 ## Teste manual com duas contas (A e B) em navegadores separados
-- Cadastre e confirme os dois números de celular por SMS, crie perfis distintos. Em B, habilite a descoberta do perfil nas configurações. A procura B pelo username exato e abre uma conversa. B deve receber a conversa.
+- Cadastre duas contas por e-mail e senha (confirme os e-mails se exigido pelo Supabase), crie perfis distintos. Em B, habilite a descoberta do perfil nas configurações. A procura B pelo username exato e abre uma conversa. B deve receber a conversa.
 - Envie texto de A; B deve receber por Realtime. Confira os estados de enviada, entregue após sincronização do destinatário e lida após abrir a conversa visível. Verifique digitação e status online (opt-in).
 - Teste resposta, edição, exclusão lógica, anexos de até 25 MB, pesquisa e carregar mensagens anteriores. Teste grupo com até 20 convidados (21 participantes).
 - Confira arquivamento e silêncio independentes em A e B, tema, perfil e foto, bloqueio e denúncia.
