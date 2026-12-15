@@ -114,7 +114,18 @@ function settings(){const b=dialog('Perfil empresarial e privacidade'),name=fiel
 function professionalRow(p,extra=''){
  const row=el('div','club-member-row'),copy=el('span','club-member-copy');
  copy.append(el('strong','',p.name||'Membro'),el('small','',[extra||p.specialty,p.company,p.business_city].filter(Boolean).join(' · ')||'Perfil profissional'));
- const link=button('',()=>contactProfile(p.id),'member-profile-link');link.setAttribute('aria-label','Abrir perfil de '+(p.name||'membro'));link.append(avatar(p),copy);row.append(link);return row;
+ const link=button('',async()=>{
+  if(link.dataset.opening==='true')return;
+  const container=row.parentElement;
+  if(container)for(const item of container.querySelectorAll('.club-member-row.is-selected'))item.classList.remove('is-selected');
+  row.classList.add('is-selected');
+  link.dataset.opening='true';
+  const currentEpoch=epoch;
+  try{
+   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,120));
+   if(row.isConnected&&pageOpen()&&epoch===currentEpoch)await contactProfile(p.id);
+  }finally{delete link.dataset.opening;}
+ },'member-profile-link');link.setAttribute('aria-label','Abrir perfil de '+(p.name||'membro'));link.append(avatar(p),copy);row.append(link);return row;
 }
 async function directory(){
  const b=dialog('Diretório empresarial');b.append(el('p','','Somente membros que optaram por aparecer no diretório e autorizaram a descoberta do perfil.'));
