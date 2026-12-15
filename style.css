@@ -167,3 +167,14 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 .member-profile-link .club-member-copy strong,.member-profile-link .club-member-copy small{overflow-wrap:anywhere}
 .club-member-row .group-admin{flex:none;font-size:11px;color:var(--muted)}
 @media(max-width:350px){.club-member-row .group-admin{font-size:10px}.member-profile-link .avatar{width:36px;height:36px}}
+
+/* Nexo Club v0.6.5 — feedback visual de seleção de membro */
+.club-member-row{border-radius:10px;transition:background-color .14s ease}
+.club-member-row .member-profile-link{transition:background-color .14s ease; -webkit-tap-highlight-color:transparent;min-height:48px}
+@media(hover:hover){.club-member-row:hover{background:var(--soft)}}
+.club-member-row .member-profile-link:hover{background:transparent}
+.club-member-row.is-selected,.club-member-row:has(.member-profile-link:active){background:var(--soft)}
+.club-member-row.is-selected .member-profile-link .avatar,.member-profile-link:active .avatar{border-color:var(--muted)}
+.member-profile-link:focus-visible{outline:2px solid var(--muted);outline-offset:-2px}
+.member-profile-link:active{background:var(--soft)}
+@media(prefers-reduced-motion:reduce){.club-member-row,.club-member-row .member-profile-link{transition:none}}
