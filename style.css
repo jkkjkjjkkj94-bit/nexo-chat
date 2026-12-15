@@ -135,3 +135,26 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 .group-admin{font-size:11px;color:var(--muted)}
 .club-member-row{flex-wrap:wrap}
 @media(max-width:740px){.thread-head .thread-profile{padding:4px;gap:8px}.thread-profile .avatar{width:40px;height:40px}.thread-profile .thread-name strong{font-size:14px}.thread-profile .thread-name small{font-size:11px}}
+
+/* Nexo Club v0.6.3 — telas internas sem sobreposição */
+.internal-page{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;background:var(--panel);color:var(--text);overflow:hidden}
+.app.page-open .conversation{display:none}
+.page-head{height:68px;flex:none;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line)}
+.page-head button{width:40px;height:40px;padding:9px;flex:none;color:var(--muted)}
+.page-head h2{font-size:19px;font-weight:650;letter-spacing:-.025em;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;outline:none}
+.internal-page #dialog-body{width:100%;max-width:680px;margin:0 auto;padding:24px 28px;display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0;flex:1;overflow:auto}
+.internal-page #dialog-footer{width:100%;max-width:680px;margin:0 auto;padding:14px 28px 20px}
+.internal-page .profile-hero{padding:12px 0 18px}
+.internal-page .profile-info-line{padding:10px 0}
+.inline-confirm-copy{line-height:1.6;overflow-wrap:anywhere}
+@media(min-width:741px){.app .internal-page{grid-column:3;grid-row:1}}
+@media(max-width:740px){
+ .app.page-open{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .app.page-open .rail,.app.page-open .sidebar,.app.page-open .conversation{display:none}
+ .app.page-open .internal-page{grid-column:1;grid-row:1;display:flex}
+ .page-head{height:60px;padding:0 12px;gap:8px}
+ .page-head h2{font-size:18px}
+ .internal-page #dialog-body{padding:18px 20px;gap:13px}
+ .internal-page #dialog-footer{padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
+ .internal-page .profile-hero .avatar{width:76px;height:76px;font-size:23px}
+}
