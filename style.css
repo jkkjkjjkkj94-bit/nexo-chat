@@ -120,3 +120,18 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 
 /* v0.6.1 — feedback visível no formulário */
 #dialog-body .club-form-feedback{color:var(--text);background:var(--soft);padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.5}
+
+/* Nexo Club v0.6.2 — perfil da conversa */
+.thread-profile{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:6px 8px;border-radius:12px}
+.thread-profile #thread-avatar{display:flex;flex:none}
+.thread-profile .thread-name{min-width:0;flex:1}
+.thread-profile .thread-name strong{font-size:15px;font-weight:650}
+.profile-hero{display:grid;justify-items:center;text-align:center;gap:8px;padding:12px 0 18px}
+.profile-hero .avatar{width:88px;height:88px;font-size:26px;margin-bottom:6px}
+.profile-hero h3{font-size:21px;line-height:1.3;font-weight:650;margin:0;overflow-wrap:anywhere}
+.profile-hero p{font-size:13px}
+.profile-info-line{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-info-line small{font-size:12px;font-weight:500}
+.group-admin{font-size:11px;color:var(--muted)}
+.club-member-row{flex-wrap:wrap}
+@media(max-width:740px){.thread-head .thread-profile{padding:4px;gap:8px}.thread-profile .avatar{width:40px;height:40px}.thread-profile .thread-name strong{font-size:14px}.thread-profile .thread-name small{font-size:11px}}
