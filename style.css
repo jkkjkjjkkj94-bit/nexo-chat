@@ -178,3 +178,36 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 .member-profile-link:focus-visible{outline:2px solid var(--muted);outline-offset:-2px}
 .member-profile-link:active{background:var(--soft)}
 @media(prefers-reduced-motion:reduce){.club-member-row,.club-member-row .member-profile-link{transition:none}}
+
+/* Nexo Club v0.6.6 — feedback uniforme em toda a interface */
+:root{--action-hover:#f0f0f0;--action-press:#e3e3e3;--action-selected:#eaeaea;--action-primary-press:#444;--action-focus:#777}
+html.dark{--action-hover:#303030;--action-press:#444;--action-selected:#383838;--action-primary-press:#cfcfcf;--action-focus:#aaa}
+button,a[href],summary,[role="button"],[role="tab"],input,textarea,select{transition:background-color .14s ease,border-color .14s ease,color .14s ease,box-shadow .14s ease;-webkit-tap-highlight-color:transparent}
+@media(hover:hover) and (pointer:fine){
+ button:enabled:not(.primary):not(.send):not(.member-profile-link):hover,a[href]:hover,summary:hover,[role="button"]:hover,[role="tab"]:hover{background-color:var(--action-hover)}
+ .primary:enabled:hover,.send:enabled:hover{background:var(--accent);opacity:.9}
+}
+@media(hover:none){
+ button:enabled:hover:not(.primary):not(.send):not(.round):not(.selected):not(.active):not(.is-collapsed):not(.chat-choice){background-color:transparent}
+ .new-chat-choices .chat-choice:enabled:hover{background:var(--panel);border-color:var(--line)}
+ .primary:enabled:hover,.send:enabled:hover{opacity:1}
+}
+button:enabled:active,button:enabled.nexo-pressed,a[href]:active,a[href].nexo-pressed,summary:active,summary.nexo-pressed,[role="button"]:active,[role="button"].nexo-pressed,[role="tab"]:active,[role="tab"].nexo-pressed,
+.rail button:enabled:active,.rail button:enabled.nexo-pressed,.panel-toolbar button:enabled:active,.panel-toolbar button:enabled.nexo-pressed,.new-chat-choices .chat-choice:enabled:active,.new-chat-choices .chat-choice:enabled.nexo-pressed{background-color:var(--action-press);opacity:1}
+button.primary:enabled:active,button.primary:enabled.nexo-pressed,button.send:enabled:active,button.send:enabled.nexo-pressed{background-color:var(--action-primary-press);color:var(--on);opacity:1}
+button:focus-visible,a[href]:focus-visible,summary:focus-visible,[role="button"]:focus-visible,[role="tab"]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--action-focus);outline-offset:2px}
+.rail .selected,.chat-item.active,.panel-toolbar button.is-collapsed,.club-member-row.is-selected,.selected-contacts .contact{background-color:var(--action-selected)}
+.rail .selected,.chat-item.active{color:var(--text)}
+.selected-contacts .contact{border-radius:10px;padding:8px}
+.club-member-row:has(.member-profile-link:active),.club-member-row:has(.member-profile-link.nexo-pressed){background-color:var(--action-press)}
+.club-member-row .member-profile-link:enabled:active,.club-member-row .member-profile-link:enabled.nexo-pressed{background-color:var(--action-press)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):focus,textarea:focus,select:focus{background-color:var(--action-hover);border-color:var(--action-focus)}
+.search:focus-within{background-color:var(--action-selected);box-shadow:inset 0 0 0 1px var(--action-focus)}
+.search input:focus{background:transparent;border:0;outline:none}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--accent)}
+label.check{border-radius:8px;transition:background-color .14s ease}
+label.check:has(input:checked){background-color:var(--action-selected)}
+label.check:has(input:active){background-color:var(--action-press)}
+input[type="file"]::file-selector-button{transition:background-color .14s ease}
+input[type="file"]:active::file-selector-button,input[type="file"].nexo-pressed::file-selector-button{background-color:var(--action-press)}
+@media(prefers-reduced-motion:reduce){button,a[href],summary,[role="button"],[role="tab"],input,textarea,select,label.check,.club-member-row{transition:none}}
