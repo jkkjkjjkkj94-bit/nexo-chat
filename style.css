@@ -62,3 +62,27 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 .choice-arrow{color:var(--muted);display:grid;place-items:center}
 .choice-arrow svg{width:16px;height:16px}
 @media(max-width:480px){.dialog-head{padding:18px 20px 12px}.dialog-head h2{font-size:22px}#dialog-body,#dialog-footer{padding-left:20px;padding-right:20px}#dialog.compact-dialog{width:calc(100vw - 24px)}#dialog.compact-dialog .dialog-head{padding:18px 18px 8px}#dialog.compact-dialog #dialog-body{padding:0 18px 18px}}
+
+/* Nexo v0.5.4 — painéis laterais recolhíveis */
+.panel-toolbar{display:none}
+@media(min-width:741px){
+ .app{grid-template-columns:76px 342px minmax(0,1fr)}
+ .app.rail-collapsed{grid-template-columns:0 342px minmax(0,1fr)}
+ .app.sidebar-collapsed{grid-template-columns:76px 0 minmax(0,1fr)}
+ .app.rail-collapsed.sidebar-collapsed{grid-template-columns:0 0 minmax(0,1fr)}
+ .app.rail-collapsed .rail,.app.sidebar-collapsed .sidebar{display:none}
+ .app .rail{grid-column:1;grid-row:1}
+ .app .sidebar{grid-column:2;grid-row:1}
+ .app .conversation{grid-column:3;grid-row:1}
+ .panel-toolbar{display:flex;align-items:center;gap:4px;padding:7px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+ .panel-toolbar button{width:32px;height:32px;padding:6px;border-radius:8px;color:var(--muted)}
+ .panel-toolbar button svg{width:18px;height:18px}
+ .panel-toolbar button:hover,.panel-toolbar button.is-collapsed{background:var(--soft);color:var(--text)}
+ .panel-toolbar button.is-collapsed{outline:1px solid var(--line);outline-offset:-1px}
+}
+@media(min-width:741px) and (max-width:1000px){
+ .app{grid-template-columns:64px 280px minmax(0,1fr)}
+ .app.rail-collapsed{grid-template-columns:0 280px minmax(0,1fr)}
+ .app.sidebar-collapsed{grid-template-columns:64px 0 minmax(0,1fr)}
+ .app.rail-collapsed.sidebar-collapsed{grid-template-columns:0 0 minmax(0,1fr)}
+}
