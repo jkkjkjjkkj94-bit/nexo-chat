@@ -110,3 +110,10 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
  #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 @media(max-width:350px){.rail .mobile-nav-label{font-size:9px}.rail button{gap:3px}}
+
+/* Nexo Club v0.6.0 */
+.club-member-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.club-member-copy{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.club-member-copy strong{font-size:14px}.club-member-copy small{font-size:12px}
+.club-member-row button{flex:none;padding:8px}.club-meeting{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}.club-meeting a{color:var(--text)}
+@media(min-width:741px){.rail{gap:8px;overflow-y:auto;scrollbar-width:none}.rail .logo{margin-bottom:8px}}
+@media(max-width:740px){.app .rail .mobile-extra{display:none}.rail .mobile-nav-label{font-size:11px}.auth{padding:24px}.gate{overflow:auto}}
