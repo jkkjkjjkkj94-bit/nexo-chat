@@ -158,3 +158,12 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
  .internal-page #dialog-footer{padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
  .internal-page .profile-hero .avatar{width:76px;height:76px;font-size:23px}
 }
+
+/* Nexo Club v0.6.4 — membros com acesso direto ao perfil */
+.club-member-row{flex-wrap:nowrap;gap:8px;padding:8px 0}
+.club-member-row .member-profile-link{flex:1;min-width:0;justify-content:flex-start;align-items:center;text-align:left;gap:11px;padding:6px 4px;border-radius:9px;background:transparent}
+.club-member-row .member-profile-link:hover{background:var(--soft)}
+.member-profile-link .club-member-copy{display:grid;gap:4px;min-width:0;flex:1}
+.member-profile-link .club-member-copy strong,.member-profile-link .club-member-copy small{overflow-wrap:anywhere}
+.club-member-row .group-admin{flex:none;font-size:11px;color:var(--muted)}
+@media(max-width:350px){.club-member-row .group-admin{font-size:10px}.member-profile-link .avatar{width:36px;height:36px}}
