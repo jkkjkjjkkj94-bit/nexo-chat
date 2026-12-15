@@ -63,20 +63,20 @@ function contactPicker(group){
  const name=group?field(b,'Nome do grupo'):null;if(name){name.maxLength=80;name.placeholder='Ex.: Núcleo empresarial';}
  const q=field(b,'Nome de usuário');q.placeholder='@usuario';q.maxLength=31;
  const result=el('div','contact-results'),picked=el('div','selected-contacts'),count=el('p','','');
- const searchButton=button('Buscar usuário',search);
- b.append(searchButton,result,count,picked);
+ const feedback=el('p','club-form-feedback');feedback.setAttribute('role','alert');feedback.hidden=true;function showError(message){feedback.textContent=message;feedback.hidden=false;feedback.scrollIntoView({block:'nearest'});}const searchButton=button('Buscar usuário',search);
+ b.append(searchButton,result,count,picked,feedback);
  const footer=$('dialog-footer');footer.hidden=false;
  const submit=button(group?'Criar grupo':'Abrir conversa',async()=>{
-  if(!chosen.size)throw Error('Selecione pelo menos um contato.');
-  if(group&&!name.value.trim())throw Error('Informe o nome do grupo.');if(group){const keys=[profile.specialty,...[...chosen.values()].map(p=>p.specialty)].map(v=>(v||'').trim().toLowerCase());if(keys.some(v=>!v))throw Error('Todos os participantes precisam preencher a especialidade profissional no perfil.');if(new Set(keys).size!==keys.length)throw Error('Cada grupo empresarial admite uma vaga por especialidade.');}
+  feedback.hidden=true;if(!chosen.size){showError('Selecione pelo menos um contato.');return;}
+  if(group&&!name.value.trim()){showError('Informe o nome do grupo.');return;}if(group){const keys=[profile.specialty,...[...chosen.values()].map(p=>p.specialty)].map(v=>(v||'').trim().toLowerCase()).filter(Boolean);if(new Set(keys).size!==keys.length){showError('Cada grupo admite apenas uma vaga por especialidade cadastrada.');return;}}
   submit.disabled=true;
-  try{const id=check(await db.rpc('nexo_open_chat',{ids:[...chosen.keys()],label:group?name.value.trim():null}));close();await refresh();switchList(!!myMember(id)?.archived);await openChat(id);if(group)toast('Grupo empresarial criado.');}finally{submit.disabled=false;}
+  try{const id=check(await db.rpc('nexo_open_chat',{ids:[...chosen.keys()],label:group?name.value.trim():null}));close();await refresh();switchList(!!myMember(id)?.archived,group&&!myMember(id)?.archived);await openChat(id);if(group)toast('Grupo empresarial criado.');}catch(e){if($('dialog').open){showError(e?.code==='23505'&&group?'Uma especialidade já está ocupada neste grupo.':(e?.message||'Não foi possível criar a conversa.'));}else{fail(e);}}finally{submit.disabled=false;}
  },'primary');
  footer.append(submit);
- b.append(el('p','','Somente perfis que permitem ser encontrados ou que já compartilham uma conversa podem ser selecionados.'));
+ b.append(el('p','','Somente perfis que permitem ser encontrados ou que já compartilham uma conversa podem ser selecionados.'));if(group)b.append(el('p','','Perfis sem especialidade podem participar provisoriamente. A vaga será definida quando completarem o perfil.'));
  function draw(){
-  picked.replaceChildren();count.textContent=group?chosen.size+' de 20 convidados selecionados':(chosen.size?'Contato selecionado':'');
-  for(const p of chosen.values()){const row=el('div','contact');row.append(avatar(p),el('span','',p.name+(p.specialty?' · '+p.specialty:'')),button('Remover',()=>{chosen.delete(p.id);draw()}));picked.append(row)}
+  feedback.hidden=true;picked.replaceChildren();count.textContent=group?chosen.size+' de 20 convidados selecionados':(chosen.size?'Contato selecionado':'');
+  for(const p of chosen.values()){const row=el('div','contact');row.append(avatar(p),el('span','',p.name+(p.specialty?' · '+p.specialty:group?' · Especialidade pendente':'')),button('Remover',()=>{chosen.delete(p.id);draw()}));picked.append(row)}
   submit.disabled=!chosen.size||(group&&!name.value.trim());
  }
  async function search(){
@@ -107,7 +107,7 @@ async function directory(){
  q.addEventListener('input',draw);draw();
 }
 on('club-directory','click',directory);
-function groupMembers(c){const b=dialog('Membros · '+c.title);for(const m of members.filter(x=>x.chat_id===c.id)){const p=profiles.get(m.user_id)||(m.user_id===me.id?profile:null);if(p)b.append(professionalRow(p,m.club_specialty||p.specialty));else b.append(el('p','','Participante indisponível'))}}
+function groupMembers(c){const b=dialog('Membros · '+c.title);for(const m of members.filter(x=>x.chat_id===c.id)){const p=profiles.get(m.user_id)||(m.user_id===me.id?profile:null);if(p)b.append(professionalRow(p,m.club_specialty_pending?'Especialidade pendente':m.club_specialty||p.specialty));else b.append(el('p','','Participante indisponível'))}}
 async function groupMeetings(c){
  const b=dialog('Agenda · '+c.title);
  const rows=check(await db.from('nexo_meetings').select('*').eq('chat_id',c.id).eq('cancelled',false).gte('starts_at',new Date().toISOString()).order('starts_at').limit(100));
