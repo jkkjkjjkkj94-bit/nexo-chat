@@ -1,4 +1,4 @@
-# Nexo — Mensagens | v0.4
+# Nexo Club — Clube empresarial | v0.6.0
 
 Aplicativo web responsivo em HTML/CSS/JavaScript, com integração Supabase Auth, PostgreSQL, Realtime e Storage. Não inclui dados fictícios, servidor próprio ou chaves privadas. Nome provisório.
 
@@ -32,3 +32,6 @@ Aplicativo web responsivo em HTML/CSS/JavaScript, com integração Supabase Auth
 - `app.js`: autenticação, consultas, eventos, mensagens, anexos e configurações.
 - `config.js`: URL e chave pública.
 - `schema.sql`: tabelas, índices, funções, RLS, Storage e publicação Realtime.
+
+## Clube empresarial v0.6.0
+Migração aplicada ao projeto existente: perfis de empresa, especialidade, cidade comercial, diretório opcional, vagas por especialidade em novos grupos e agenda de reuniões. A exclusividade compara o texto normalizado e fixa a vaga na criação; grupos antigos permanecem intactos. Não há cobrança, assinatura ativa, aprovação de membros, IA de networking ou serviço de vídeo próprio. O organizador pode incluir link externo HTTPS. Não disponibilizar publicamente sem moderação, controles de acesso e testes de segurança.
