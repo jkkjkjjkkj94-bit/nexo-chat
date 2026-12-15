@@ -5,6 +5,16 @@ function icon(name){const t=document.createElement('template');t.innerHTML=`<svg
 for(const [id,name] of Object.entries({'club-groups':'people','club-directory':'person','toggle-rail':'panelRail','toggle-sidebar':'panelList',inbox:'inbox',archive:'archive','new-chat':'plus','new-chat2':'plus',theme:'theme',settings:'settings',logout:'logout','search-icon':'search','empty-icon':'inbox',back:'back','find-msg':'search','chat-options':'more',attach:'attach',send:'send'}))$(id).append(icon(name));
 let db,me,profile,active=null,archive=false,groupsOnly=false,chats=[],members=[],profiles=new Map(),last=new Map(),messages=[],reply=null,channel,heartbeat,refreshTimer,typingTimer,lastTyping=0,toastTimer,epoch=0,chatEpoch=0,sendBusy=false;
 const cache=new Map();
+/* Feedback visual global, inclusive nos controles criados dinamicamente. */
+const feedbackTimers=new WeakMap();
+document.addEventListener('click',event=>{
+ const target=event.target instanceof Element?event.target.closest('button, a[href], input:not([type="hidden"]), textarea, select, summary, [role="button"], [role="tab"]'):null;
+ if(!target||target.matches(':disabled,[aria-disabled="true"]'))return;
+ clearTimeout(feedbackTimers.get(target));
+ target.classList.add('nexo-pressed');
+ feedbackTimers.set(target,setTimeout(()=>{target.classList.remove('nexo-pressed');feedbackTimers.delete(target)},180));
+},true);
+
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000)}
 function fail(e){console.error(e);toast(e?.message||String(e))}function check(r){if(r.error)throw r.error;return r.data}function run(fn){return async (...a)=>{try{await fn(...a)}catch(e){fail(e)}}}function on(id,event,fn){$(id).addEventListener(event,run(fn))}const panelPrefs={rail:false,sidebar:false};
 try{const saved=JSON.parse(localStorage.getItem('nexo-panels')||'{}');panelPrefs.rail=saved?.rail===true;panelPrefs.sidebar=saved?.sidebar===true}catch{}
